@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>transpo – LCM &amp; MODI solver</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="frame">
+
+    <!-- Sidebar -->
+    <aside>
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#16161d">
+          <path d="M12 2 3 7l9 5 9-5-9-5Zm-9 9 9 5 9-5v3l-9 5-9-5v-3Z" />
+        </svg>
+      </div>
+
+      <a class="on" href="#solver" title="Solver" aria-label="Solver">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      </a>
+
+      <a href="#results" title="Results" aria-label="Results">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 20v-7M12 20V5M18 20v-10" />
+        </svg>
+      </a>
+
+      <a href="#about" title="Methods" aria-label="Methods">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5" />
+        </svg>
+      </a>
+    </aside>
+
+    <!-- Main panel -->
+    <div class="panel">
+
+      <header>
+        <h1>Overview</h1>
+        <div class="user">
+          <span class="pill">
+            <span class="av">QM</span>
+            Quantitative Methods
+          </span>
+        </div>
+      </header>
+
+      <!-- Input card + result stat cards -->
+      <div class="top" id="solver">
+
+        <section>
+          <h2>Your problem</h2>
+          <div class="card">
+            <div class="row">
+              <label>
+                Sources
+                <input id="m" type="number" min="2" max="6" value="3">
+              </label>
+              <label>
+                Destinations
+                <input id="n" type="number" min="2" max="6" value="4">
+              </label>
+              <button class="btn alt" id="build">Build table</button>
+              <button class="btn alt" id="example">Load example</button>
+            </div>
+            <div class="scroll" id="grid"></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Your results</h2>
+          <div class="stats">
+            <div class="st" style="background: var(--lav)">
+              <span>Optimal cost</span>
+              <b id="st1">—</b>
+              <i>MODI</i>
+            </div>
+            <div class="st" style="background: var(--mint)">
+              <span>Initial cost</span>
+              <b id="st2">—</b>
+              <i>LCM</i>
+            </div>
+            <div class="st" style="background: var(--cream)">
+              <span>Iterations</span>
+              <b id="st3">—</b>
+              <i>steps</i>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Solve button -->
+      <div class="dark">
+        <h2>Solve with LCM + MODI</h2>
+        <p>Fill in the costs, supplies and demands, then get the starting plan and every optimization step.</p>
+        <button class="btn" id="solve">Solve now</button>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+
+      <!-- Results are filled in by script.js -->
+      <section id="results" hidden></section>
+
+      <!-- Explanation -->
+      <section class="card about" id="about" style="background: var(--cream)">
+        <h2>How it works</h2>
+        <ul>
+          <li>
+            <b>Balancing:</b> if total supply and demand differ, a dummy row or column with zero cost is added.
+          </li>
+          <li>
+            <b>Least Cost Method:</b> repeatedly fill the cheapest open cell with min(supply, demand),
+            then cross out the satisfied row or column.
+          </li>
+          <li>
+            <b>MODI:</b> solve u<sub>i</sub> + v<sub>j</sub> = c<sub>ij</sub> for allocated cells,
+            compute d<sub>ij</sub> = c<sub>ij</sub> − u<sub>i</sub> − v<sub>j</sub> for empty cells.
+            If any is negative, the most negative one enters, a closed loop shifts θ units,
+            and the process repeats.
+          </li>
+          <li>
+            <b>Degeneracy:</b> if fewer than m + n − 1 cells are allocated,
+            zero-valued allocations (shown as ε) keep the system solvable.
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
